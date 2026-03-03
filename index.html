@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karim Mohamed Mtili — Geochemist & PhD Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --earth: #1a1208;
+    --sand: #c8a96e;
+    --rust: #b5451b;
+    --sage: #8fa882;
+    --cream: #f5f0e8;
+    --text: #2a1f10;
+    --muted: #7a6a52;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245, 240, 232, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rust); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--earth);
+    padding: 10rem 5rem 5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    background: var(--cream);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name em {
+    color: var(--sand);
+    font-style: italic;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: rgba(245, 240, 232, 0.55);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--rust);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-cta:hover { background: var(--sand); color: var(--earth); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem;
+  }
+
+  .geo-graphic {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  .geo-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+  }
+
+  .geo-circle:nth-child(1) {
+    width: 400px; height: 400px;
+    top: 0; left: 0;
+    border-color: rgba(200, 169, 110, 0.15);
+    animation: spin 40s linear infinite;
+  }
+  .geo-circle:nth-child(2) {
+    width: 300px; height: 300px;
+    top: 50px; left: 50px;
+    border-color: rgba(181, 69, 27, 0.2);
+    animation: spin 25s linear infinite reverse;
+  }
+  .geo-circle:nth-child(3) {
+    width: 200px; height: 200px;
+    top: 100px; left: 100px;
+    border-color: rgba(200, 169, 110, 0.3);
+    animation: spin 15s linear infinite;
+  }
+
+  .geo-core {
+    position: absolute;
+    width: 120px; height: 120px;
+    top: 140px; left: 140px;
+    background: var(--earth);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .geo-core-inner {
+    width: 60px; height: 60px;
+    background: var(--rust);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .geo-label {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .geo-label:nth-of-type(1) { top: -30px; left: 50%; transform: translateX(-50%); }
+  .geo-label:nth-of-type(2) { right: -80px; top: 50%; transform: translateY(-50%); }
+  .geo-label:nth-of-type(3) { bottom: -30px; left: 50%; transform: translateX(-50%); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 4rem;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--earth);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-left { position: sticky; top: 8rem; }
+
+  .about-right p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #4a3a28;
+    margin-bottom: 1.5rem;
+  }
+
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--earth);
+    color: var(--sand);
+    padding: 0.5rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    border-radius: 2px;
+  }
+
+  .location-badge::before { content: '📍'; font-size: 0.8em; }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .skill-tag {
+    background: rgba(200, 169, 110, 0.15);
+    border: 1px solid rgba(200, 169, 110, 0.3);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+  }
+
+  /* RESEARCH */
+  .research-section {
+    background: var(--earth);
+    color: var(--cream);
+  }
+
+  .research-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .research-section .section-label { color: var(--sand); }
+  .research-section .section-label::before { background: var(--sand); }
+  .research-section .section-title { color: var(--cream); }
+
+  .pubs-grid {
+    display: grid;
+    gap: 2px;
+  }
+
+  .pub-card {
+    background: rgba(245, 240, 232, 0.04);
+    border: 1px solid rgba(200, 169, 110, 0.1);
+    padding: 2.5rem 3rem;
+    transition: background 0.3s, border-color 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pub-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--rust);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+
+  .pub-card:hover { background: rgba(245, 240, 232, 0.08); border-color: rgba(200, 169, 110, 0.25); }
+  .pub-card:hover::before { transform: scaleY(1); }
+
+  .pub-journal {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+
+  .pub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  .pub-authors {
+    font-size: 0.82rem;
+    color: rgba(245, 240, 232, 0.45);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .pub-authors strong { color: var(--sand); }
+
+  .pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .pub-link:hover { color: var(--sand); }
+  .pub-link::after { content: '→'; }
+
+  /* EXPERIENCE */
+  .experience-section {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rust), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.6s forwards;
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -3.4rem;
+    top: 0.4rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--rust);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px rgba(181, 69, 27, 0.2);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-org {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #5a4a38;
+    max-width: 680px;
+  }
+
+  /* EDUCATION */
+  .edu-section {
+    background: #f0ebe0;
+  }
+
+  .edu-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--cream);
+    border-top: 3px solid var(--sand);
+    padding: 2.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .edu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(26, 18, 8, 0.08);
+  }
+
+  .edu-card.featured { border-top-color: var(--rust); }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-institution {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .edu-note {
+    margin-top: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    text-transform: uppercase;
+  }
+
+  /* PRESENTATIONS */
+  .presentations {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .pres-list {
+    display: grid;
+    gap: 1px;
+    background: rgba(200, 169, 110, 0.2);
+    border: 1px solid rgba(200, 169, 110, 0.2);
+  }
+
+  .pres-item {
+    background: var(--cream);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: background 0.2s;
+  }
+
+  .pres-item:hover { background: #ede8de; }
+
+  .pres-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: white;
+    background: var(--rust);
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .pres-type.keynote { background: var(--earth); }
+
+  .pres-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .pres-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--earth);
+    text-align: center;
+    padding: 8rem 4rem;
+  }
+
+  .contact-section .section-label { justify-content: center; }
+  .contact-section .section-label::before { display: none; }
+  .contact-section .section-title { color: var(--cream); }
+
+  .contact-desc {
+    color: rgba(245, 240, 232, 0.5);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid;
+  }
+
+  .contact-link.primary { background: var(--rust); color: var(--cream); border-color: var(--rust); }
+  .contact-link.secondary { background: transparent; color: var(--sand); border-color: rgba(200, 169, 110, 0.3); }
+  .contact-link:hover { transform: translateY(-2px); }
+  .contact-link.primary:hover { background: var(--sand); color: var(--earth); border-color: var(--sand); }
+  .contact-link.secondary:hover { border-color: var(--sand); }
+
+  footer {
+    background: #0f0b05;
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(200, 169, 110, 0.3);
+  }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 8rem 2.5rem 5rem; min-height: 70vh; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 3rem 2.5rem; }
+    .geo-graphic { width: 280px; height: 280px; }
+    .geo-circle:nth-child(1) { width: 280px; height: 280px; }
+    .geo-circle:nth-child(2) { width: 210px; height: 210px; top: 35px; left: 35px; }
+    .geo-circle:nth-child(3) { width: 140px; height: 140px; top: 70px; left: 70px; }
+    .geo-core { width: 80px; height: 80px; top: 100px; left: 100px; }
+    .hero-stats { position: static; margin-top: 2rem; justify-content: flex-start; }
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+    .about-left { position: static; }
+    .edu-grid { grid-template-columns: 1fr; }
+    section { padding: 5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">K.M. Mtili</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Geochemist · Gas Exploration Specialist</p>
+    <h1 class="hero-name">Karim <em>Mohamed</em> Mtili</h1>
+    <p class="hero-tagline">Unraveling the noble gas signatures of Earth's deep interior — from the rift valleys of East Africa to the laboratories of Santa Barbara.</p>
+    <a href="#research" class="hero-cta">View Research</a>
+  </div>
+  <div class="hero-right">
+    <div class="geo-graphic">
+      <div class="geo-circle"></div>
+      <div class="geo-circle"></div>
+      <div class="geo-circle"></div>
+      <div class="geo-core"><div class="geo-core-inner"></div></div>
+      <span class="geo-label">Noble Gases</span>
+      <span class="geo-label">Rift Systems</span>
+      <span class="geo-label">Geochemistry</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Consulting</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.6</div>
+        <div class="stat-label">B.Sc. GPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-left">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Earth Scientist. Field Researcher. Educator.</h2>
+      <div class="location-badge">UC Santa Barbara, California</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Noble Gas Geochemistry</span>
+        <span class="skill-tag">Mass Spectrometry</span>
+        <span class="skill-tag">Gas Exploration</span>
+        <span class="skill-tag">Helium Reservoirs</span>
+        <span class="skill-tag">Soil Gas Surveys</span>
+        <span class="skill-tag">ArcGIS</span>
+        <span class="skill-tag">Data Visualization</span>
+        <span class="skill-tag">East African Rift</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <p>
+        I am a PhD researcher in Earth and Planetary Science at the University of California, Santa Barbara (since January 2026), where my work focuses on the geochemistry of noble gases and natural gas reservoirs in East African rift systems.
+      </p>
+      <p>
+        My research combines field-based geochemical sampling, stable isotope analysis, and mass spectrometry to understand the sources, migration, and accumulation of helium and other economically significant gases. My MSc thesis — conducted in collaboration with the University of Oxford — traced the origin of anomalously high helium concentrations in Tanzania's southwestern gas fields, contributing to one of the first peer-reviewed studies of its kind in the region.
+      </p>
+      <p>
+        Beyond academia, I've spent over five years as an exploration geochemist consultant, leading field campaigns across the Rukwa Rift Basin, Rungwe Volcanic Province, and Lake Nyasa Basin for international companies including Helium One Global and Noble Helium Pty Limited.
+      </p>
+      <p>
+        I believe in making Earth science visible — in the field, in the classroom, and in the community.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH / PUBLICATIONS -->
+<section id="research" class="research-section">
+  <div class="research-inner">
+    <div class="section-label">Publications</div>
+    <h2 class="section-title">Peer-Reviewed Research</h2>
+    <div class="pubs-grid">
+
+      <div class="pub-card">
+        <div class="pub-journal">Chemical Geology · 2021</div>
+        <h3 class="pub-title">The origin of high helium concentrations in the gas fields of southwestern Tanzania</h3>
+        <p class="pub-authors">
+          <strong>Mtili, K. M.</strong>, Byrne, D. J., Tyne, R. L., Kazimoto, E. O., Kimani, C. N., Kasanzu, C. H., Hillegonds, D. J., Ballentine, C. J., & Barry, P. H.
+        </p>
+        <a href="https://doi.org/10.1016/j.chemgeo.2021.120542" target="_blank" class="pub-link">Read Paper</a>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">Chemical Geology · 2021</div>
+        <h3 class="pub-title">He, Ne, Ar and CO₂ systematics of the Rungwe Volcanic Province, Tanzania: Implications for fluid source and dynamics</h3>
+        <p class="pub-authors">
+          Kimani, C. N., Kasanzu, C. H., Tyne, R. L., <strong>Mtili, K. M.</strong>, Byrne, D. J., Kazimoto, E. O., Hillegonds, D. J., Ballentine, C. J., & Barry, P. H.
+        </p>
+        <a href="https://doi.org/10.1016/j.chemgeo.2021.120584" target="_blank" class="pub-link">Read Paper</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="experience-section">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2019 – Present</div>
+        <div class="timeline-role">Consultant — Gas Exploration Geochemist</div>
+        <div class="timeline-org">Department of Geosciences, University of Dar es Salaam</div>
+        <p class="timeline-desc">Led over eight field campaigns as Project Coordinator and Principal Investigator across the Rukwa Rift Basin, Eyasi–Balangida Rift, Rungwe Volcanic Province, and Lake Nyasa Basin. Clients include Helium One Global Limited, Noble Helium Pty Limited, and the Tanzania Geothermal Development Company.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2020 – 2022</div>
+        <div class="timeline-role">Tutorial Assistant</div>
+        <div class="timeline-org">Department of Geosciences, University of Dar es Salaam</div>
+        <p class="timeline-desc">Assisted in conducting tutorials for undergraduate geoscience courses, supporting students in understanding core geological and geochemical concepts.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2022 – Present</div>
+        <div class="timeline-role">Assistant Lecturer</div>
+        <div class="timeline-org">Department of Geosciences, University of Dar es Salaam</div>
+        <p class="timeline-desc">Delivered lectures in Optical Mineralogy, Introduction to Geochemistry, Isotope & Tracers of Geothermal Systems, and Ore Microscopy for 80+ undergraduate students. Supervised six independent research projects from proposal through dissertation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug 2024 – Dec 2025</div>
+        <div class="timeline-role">PhD Researcher</div>
+        <div class="timeline-org">University of New Mexico, Albuquerque, NM</div>
+        <p class="timeline-desc">Began doctoral studies in Earth and Planetary Science, focusing on noble gas geochemistry and continental rift systems.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jan 2026 – Present</div>
+        <div class="timeline-role">PhD Researcher (Transfer)</div>
+        <div class="timeline-org">University of California, Santa Barbara</div>
+        <p class="timeline-desc">Continued PhD in Earth and Planetary Science following transfer from UNM. Expected graduation: May 2030.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="edu-section">
+  <div class="edu-inner">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-grid">
+
+      <div class="edu-card featured">
+        <div class="edu-year">2024 → 2030 (Expected)</div>
+        <div class="edu-degree">PhD in Earth and Planetary Science</div>
+        <div class="edu-institution">University of California, Santa Barbara<br>Santa Barbara, CA, USA</div>
+        <div class="edu-note">Active — Joined Jan 2026</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-year">2018 – 2022</div>
+        <div class="edu-degree">M.Sc. in Geology</div>
+        <div class="edu-institution">University of Dar es Salaam<br>(Joint Programme with University of Oxford, UK)</div>
+        <div class="edu-note">Thesis: Origin of High Helium Concentrations in SW Tanzania</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-year">2013 – 2017</div>
+        <div class="edu-degree">B.Sc. with Geology (First Class Honors)</div>
+        <div class="edu-institution">University of Dar es Salaam<br>Tanzania</div>
+        <div class="edu-note">GPA 4.6 / 5.0 · Class Rank: 1st</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section>
+  <div class="presentations">
+    <div class="section-label">Presentations</div>
+    <h2 class="section-title">Talks & Conferences</h2>
+    <div class="pres-list">
+      <div class="pres-item">
+        <span class="pres-type keynote">Keynote</span>
+        <div class="pres-text">NSF-GeoPRISMS Synthesis Workshop on Continental Rifting in the Southern East African Rift System</div>
+        <span class="pres-year">2023</span>
+      </div>
+      <div class="pres-item">
+        <span class="pres-type keynote">Keynote</span>
+        <div class="pres-text">Tanzania Geological Society (TGS) Annual Conference — Best Oral Presenter Award</div>
+        <span class="pres-year">2022</span>
+      </div>
+      <div class="pres-item">
+        <span class="pres-type">Invited</span>
+        <div class="pres-text">Helium Presentation and Workshop</div>
+        <span class="pres-year">2021</span>
+      </div>
+      <div class="pres-item">
+        <span class="pres-type">Research</span>
+        <div class="pres-text">University of Dar es Salaam Research Week</div>
+        <span class="pres-year">2021</span>
+      </div>
+      <div class="pres-item">
+        <span class="pres-type">Research</span>
+        <div class="pres-text">Tanzania Geological Society Annual Conference</div>
+        <span class="pres-year">2020</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="contact-desc">Open to research collaborations, consulting inquiries, and academic conversations on noble gas geochemistry and East African rift systems.</p>
+  <div class="contact-links">
+    <a href="/cdn-cgi/l/email-protection#6803091a0105051c010401280f05090104460b0705" class="contact-link primary">✉ <span class="__cf_email__" data-cfemail="0962687b6064647d606560496e64686065276a6664">[email&#160;protected]</span></a>
+    <a href="/cdn-cgi/l/email-protection#2f425b46434601444e5d46426f5a4b5c42014e4c015b55" class="contact-link secondary">✉ UDSM Institutional</a>
+    <a href="https://doi.org/10.1016/j.chemgeo.2021.120542" target="_blank" class="cont
